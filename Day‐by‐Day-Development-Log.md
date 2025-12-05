@@ -1,6 +1,6 @@
 # Battleship Game Development Log: November 27 - December 5
 
-> **Note:** For detailed technical architecture documentation, see [architecture](.....)
+> **Note:** For detailed technical architecture documentation, see [architecture](https://github.com/mariykadreams/battleship-game/wiki/Battleship-Game-Architecture-Documentation)
 
 This log documents the day-by-day development journey, challenges encountered, solutions found, and lessons learned while building the Battleship game.
 
