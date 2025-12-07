@@ -31,6 +31,7 @@ Today's focus was on understanding the core game requirements and mapping out th
 6. Game continues until all ships of one player are sunk.
 
 7. A **Win message** displays for the winning player.
+<img width="300" height="500" alt="image" src="https://github.com/user-attachments/assets/32122d57-d37e-4eeb-8390-489c0c89524e" />
 
 ---
 
