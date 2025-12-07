@@ -46,27 +46,19 @@ These three days were dedicated to building the backend structure and implementi
 * ✅ Attack mechanics
 * ✅ Game state tracking
 
-### Challenges & Solutions
-
-| Challenge | Approach / Solution |
-| :--- | :--- |
-| Determining the optimal code structure | Used the use case diagram as the foundation and spent time architecting before coding. |
-
 **Current Status:** The API is functional but needs refactoring for better readability and maintainability.
 
 **Problems Encountered:**
 
-- **Project structure decisions:** Initially confused about whether to use minimal APIs or controllers - chose controllers for better structure. Had to research the latest .NET 8.0 features and best practices. Struggled with project references between the API and Test projects initially.
 
-- **Coordinate validation confusion:** Initially wasn't sure if coordinates should be 0-based or 1-based. Decided on 0-based internally, but this caused some confusion later when mapping from the frontend.
-
-- **Game state management:** Struggled with how to track whose turn it is and when the game should start.
-
-- **The overlapping ships bug:** Initially, my validation wasn't catching all overlap cases. Ships placed diagonally adjacent weren't being checked properly. Fixed by using a `HashSet<Coordinate>` to track all occupied coordinates.
-
-- **Orientation calculation errors:** Had bugs in calculating ship coordinates for vertical vs horizontal orientations. The offset logic was tricky - spent hours debugging why ships were appearing in wrong positions. The calculation for vertical ships needed to increment the row, while horizontal ships needed to increment the column.
-
-- **Fleet validation complexity:** Ensuring the fleet matches exactly `[5, 4, 3, 3, 2]` required careful ordering and comparison logic. Had to sort both arrays before comparing to ensure they match regardless of order.
+| Problem | Solution |
+|---------|----------|
+|  Initially confused about whether to use minimal APIs or controllers | Chose controllers for better structure and maintainability. |
+| Uncertainty about 0-based vs 1-based coordinates | Decided on 0-based internally for consistency. Fixed mapping issues between frontend and backend by ensuring consistent coordinate handling throughout the stack. |
+|  Struggled with tracking whose turn it is and when the game should start | Implemented `currentPlayerId` field in game state to track active player. Game starts automatically when both players place their ships. |
+|  Initial validation wasn't catching all overlap cases, especially diagonally adjacent ships | Fixed by using a `HashSet<Coordinate>` to track all occupied coordinates and checking all 8 adjacent cells (including diagonals) during placement validation. |
+|  Bugs in calculating ship coordinates for vertical vs horizontal orientations | Fixed offset logic: vertical ships increment the row (`row + i`), horizontal ships increment the column (`col + i`). Spent significant time debugging to ensure correct positioning. |
+|  Ensuring the fleet matches exactly `[5, 4, 3, 3, 2]` regardless of order | Implemented sorting of both the required fleet and placed ships arrays before comparison to ensure they match regardless of placement order. |
 
 **Code that caused issues:**
 
